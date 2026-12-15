@@ -1,0 +1,119 @@
+PS C:\Users\ycode\Desktop\Mood> docker exec -it Moodtape mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| Moodtape           |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.02 sec)
+
+mysql> exit ;
+Bye
+
+What's next:
+    Try Docker Debug for seamless, persistent debugging tools in any container or image → docker debug Moodtape
+    Learn more at https://docs.docker.com/go/debug-cli/
+PS C:\Users\ycode\Desktop\Mood> docker exec -it Moodtape mysql -u root -p
+Enter password: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.46 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> DROP DATABASE IF EXISTS Moodtape ;
+Query OK, 1 row affected (0.06 sec)
+
+mysql> CREATE DATABASE Moodtape ;
+Query OK, 1 row affected (0.02 sec)
+
+mysql> USE Moodtape ;
+Database changed
+mysql> CREATE TABLE Playlists (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY ,
+    ->     Nom VARCHAR(100) NOT NULL,
+    ->     Pseudo VARCHAR(50) NOT null,
+    ->     Mood VARCHAR(20) NOT NULL CHECK (Mood IN ("study", "gym", "chill", "road_trip", "party")),
+    ->     Publique BOOLEAN NOT NULL DEFAULT TRUE ,
+    ->     Date_creation DATE NOT NULL DEFAULT (CURRENT_DATE)
+    ->     
+    -> );
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> CREATE TABLE Morceaux (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY ,
+    ->     Titre VARCHAR(150) NOT NULL ,
+    ->     Artiste VARCHAR(100) NOT NULL,
+    ->     Genre VARCHAR(50) NOT NULL ,
+    ->     Duree INT NOT NULL CHECK (Duree > 0),
+    ->     Annee_sortie INT ,
+    ->     Nombre_ecoutes INT NOT NULL DEFAULT 0 CHECK (Nombre_ecoutes >= 0),
+    ->     Date_ajout DATE NOT NULL DEFAULT (CURRENT_DATE),
+    ->     Playlist_id INT NOT NULL ,
+    ->     FOREIGN KEY (playlist_id) REFERENCES Playlists(id) ON DELETE CASCADE
+    -> );
+Query OK, 0 rows affected (0.08 sec)
+
+mysql> 
+mysql> show tables;
++--------------------+
+| Tables_in_Moodtape |
++--------------------+
+| Morceaux           |
+| Playlists          |
++--------------------+
+2 rows in set (0.00 sec)
+
+mysql> DESCRIBE Playlists;
++---------------+--------------+------+-----+-----------+-------------------+
+| Field         | Type         | Null | Key | Default   | Extra             |
++---------------+--------------+------+-----+-----------+-------------------+
+| id            | int          | NO   | PRI | NULL      | auto_increment    |
+| Nom           | varchar(100) | NO   |     | NULL      |                   |
+| Pseudo        | varchar(50)  | NO   |     | NULL      |                   |
+| Mood          | varchar(20)  | NO   |     | NULL      |                   |
+| Publique      | tinyint(1)   | NO   |     | 1         |                   |
+| Date_creation | date         | NO   |     | curdate() | DEFAULT_GENERATED |
++---------------+--------------+------+-----+-----------+-------------------+
+6 rows in set (0.00 sec)
+
+mysql> DESCRIBE Morceaux;
++----------------+--------------+------+-----+-----------+-------------------+
+| Field          | Type         | Null | Key | Default   | Extra             |
++----------------+--------------+------+-----+-----------+-------------------+
+| id             | int          | NO   | PRI | NULL      | auto_increment    |
+| Titre          | varchar(150) | NO   |     | NULL      |                   |
+| Artiste        | varchar(100) | NO   |     | NULL      |                   |
+| Genre          | varchar(50)  | NO   |     | NULL      |                   |
+| Duree          | int          | NO   |     | NULL      |                   |
+| Annee_sortie   | int          | YES  |     | NULL      |                   |
+| Nombre_ecoutes | int          | NO   |     | 0         |                   |
+| Date_ajout     | date         | NO   |     | curdate() | DEFAULT_GENERATED |
+| Playlist_id    | int          | NO   | MUL | NULL      |                   |
++----------------+--------------+------+-----+-----------+-------------------+
+9 rows in set (0.00 sec)
+
+mysql> 
