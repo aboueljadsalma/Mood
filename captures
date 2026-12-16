@@ -116,4 +116,39 @@ mysql> DESCRIBE Morceaux;
 +----------------+--------------+------+-----+-----------+-------------------+
 9 rows in set (0.00 sec)
 
-mysql> 
+mysql> SELECT * FROM Playlists;
+Empty set (0.08 sec)
+
+mysql> SELECT DATABASE();
++------------+
+| DATABASE() |
++------------+
+| Moodtape   |
++------------+
+1 row in set (0.03 sec)
+
+mysql> INSERT INTO Playlists (Nom, Pseudo, Mood, Date_creation)
+    -> VALUES
+    -> ('Summer vibes','Wael','party','2026-12-12'),
+    -> ('Best of stromae','Stromae','chill','2026-01-01'),
+    -> ('Gym motivation','The weekend','gym','2024-05-05'),
+    -> ('Rap Marocain','ElGrandeToto','gym','2026-02-15'),
+    -> ('Best of Gims','Gims','chill','2026-03-10'),
+    -> ('Morroco vibes' , 'Hamawi', 'party' , '2026-05-03');
+Query OK, 6 rows affected (0.06 sec)
+Records: 6  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Playlists;
++----+-----------------+--------------+-------+----------+---------------+
+| id | Nom             | Pseudo       | Mood  | Publique | Date_creation |
++----+-----------------+--------------+-------+----------+---------------+
+|  1 | Summer vibes    | Wael         | party |        1 | 2026-12-12    |
+|  2 | Best of stromae | Stromae      | chill |        1 | 2026-01-01    |
+|  3 | Gym motivation  | The weekend  | gym   |        1 | 2024-05-05    |
+|  4 | Rap Marocain    | ElGrandeToto | gym   |        1 | 2026-02-15    |
+|  5 | Best of Gims    | Gims         | chill |        1 | 2026-03-10    |
+|  6 | Morroco vibes   | Hamawi       | party |        1 | 2026-05-03    |
++----+-----------------+--------------+-------+----------+---------------+
+6 rows in set (0.00 sec)
+
+
