@@ -16,3 +16,39 @@ FROM Playlists ;
 
 SELECT DISTINCT Genre 
 FROM Morceaux ;
+
+-- Filtrage du morceaux de Rap.
+
+SELECT * FROM Morceaux
+WHERE Genre = 'Rap';
+
+--Les morceaux d'un artiste précis.
+
+SELECT * FROM Morceaux 
+WHERE Artiste = 'Gims';
+
+-- Les morceaux de plus de 4 minutes.
+
+SELECT * FROM Morceaux 
+WHERE Duree > 4;
+
+-- Les morceaux sortis entre 2020 et 2024.
+
+SELECT * FROM Morceaux 
+WHERE Annee_sortie BETWEEN 2020 AND 2024 ;
+
+-- Les titres qui contiennent « You ».
+
+SELECT * FROM Morceaux 
+WHERE Titre LIKE '%You%';
+
+-- Le Raï, le Gnaoua et le Chaâbi en une seule requête.
+
+SELECT * FROM Morceaux 
+WHERE Genre IN ('Rai','Gnaoua','Chaabi');
+
+-- Les playlists privées au mood study.
+
+SELECT * FROM Playlists
+WHERE Publique = 0 
+AND Mood ='study';
