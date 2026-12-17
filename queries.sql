@@ -101,4 +101,32 @@ SELECT SUM(Duree) AS Total_Morceaux FROM Morceaux ;
 SELECT COUNT(*) AS Morceaux_playlist1 FROM Morceaux 
 WHERE Playlist_id = 1 ;
 
+-- Regrouper 
+-- Le nombre de morceaux par genre.
 
+SELECT Genre, COUNT(*) AS Nb_Morceaux FROM Morceaux 
+GROUP BY Genre ;
+
+-- Les écoutes par artiste, du plus au moins écouté.
+
+SELECT Artiste, SUM(Nombre_ecoutes) AS Nb_Ecoutes
+FROM Morceaux 
+GROUP BY Artiste 
+ORDER BY Nb_Ecoutes DESC;
+
+-- Les genres qui ont au moins 3 morceaux.
+
+SELECT Genre ,COUNT(*) As Total_Genre FROM Morceaux 
+GROUP BY Genre 
+HAVING  COUNT(*) >= 3 ;
+
+-- Le nombre de morceaux de chaque playlist.
+
+SELECT Playlist_id , COUNT(*) AS Nbr_Morceaux FROM Morceaux
+GROUP BY Playlist_id ;
+
+-- Les playlists d'au moins 5 morceaux.
+
+SELECT Playlist_id , COUNT(*) AS Nbr_Morceaux FROM Morceaux
+GROUP BY Playlist_id 
+HAVING COUNT(*)>=5;
