@@ -79,6 +79,26 @@ ORDER BY Genre , Titre ASC ;
 SELECT * FROM Morceaux
 ORDER BY Date_ajout DESC LIMIT 10 ;
 
+-- Calculer
+-- Le nombre total de morceaux.
 
+SELECT COUNT(*) AS nb_Morceaux FROM Morceaux ;
+
+-- La durée moyenne, en secondes puis en minutes arrondies.
+
+SELECT AVG(Duree) , AVG(Duree)/60 AS Moyenne_Duree FROM Morceaux ;
+
+-- La durée du morceau le plus long et du plus court.
+
+SELECT MIN(Duree) AS Min_Duree , MAX(Duree) As Max_Duree FROM Morceaux ;
+
+-- La durée totale du catalogue en minutes.
+
+SELECT SUM(Duree) AS Total_Morceaux FROM Morceaux ;
+
+-- Combien de morceaux contient la playlist n°1.
+
+SELECT COUNT(*) AS Morceaux_playlist1 FROM Morceaux 
+WHERE Playlist_id = 1 ;
 
 
