@@ -44,7 +44,7 @@ WHERE Titre LIKE '%You%';
 
 -- Le Raï, le Gnaoua et le Chaâbi en une seule requête.
 
-SELECT * FROM Morceaux 
+SELECT * FROM Morceaux
 WHERE Genre IN ('Rai','Gnaoua','Chaabi');
 
 -- Les playlists privées au mood study.
@@ -52,3 +52,33 @@ WHERE Genre IN ('Rai','Gnaoua','Chaabi');
 SELECT * FROM Playlists
 WHERE Publique = 0 
 AND Mood ='study';
+
+-- Trier et limiter
+-- Les morceaux du plus récent au plus ancien.
+
+SELECT * FROM Morceaux 
+ORDER BY Annee_sortie DESC ;
+
+-- Le Top 5 des morceaux les plus écoutés.
+
+SELECT * FROM Morceaux
+ORDER BY Nombre_ecoutes DESC LIMIT 5;
+
+-- Les 3 morceaux les plus courts.
+
+SELECT * FROM Morceaux
+ORDER BY Duree ASC LIMIT 3 ;
+
+-- Les morceaux triés par genre, puis par titre.
+
+SELECT * FROM Morceaux
+ORDER BY Genre , Titre ASC ;
+
+-- Les 10 derniers morceaux ajoutés.
+
+SELECT * FROM Morceaux
+ORDER BY Date_ajout DESC LIMIT 10 ;
+
+
+
+
