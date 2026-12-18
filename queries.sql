@@ -130,3 +130,35 @@ GROUP BY Playlist_id ;
 SELECT Playlist_id , COUNT(*) AS Nbr_Morceaux FROM Morceaux
 GROUP BY Playlist_id 
 HAVING COUNT(*)>=5;
+
+-- Bonus_jointures.sql
+
+-- Les morceaux avec le nom et le mood de leur playlist.
+
+SELECT Nom , Mood FROM Playlists 
+JOIN Morceaux
+ON Playlists.id = Morceaux.Playlist_id;
+
+-- La durée totale de chaque playlist, avec son nom.
+
+SELECT Nom ,SUM(Morceaux.Duree) AS Total_Duree FROM Playlists 
+JOIN Morceaux
+ON Playlists.id = Morceaux.Playlist_id
+GROUP BY Nom ;
+
+-- Les playlists vides.
+
+SELECT Nom ,COUNT(Morceaux.id) AS total FROM Playlists
+LEFT JOIN Morceaux
+ON Playlists.id = Morceaux.Playlist_id
+GROUP BY Playlists.id , Nom
+HAVING COUNT(Morceaux.id) = 0;
+
+-- Le nombre de morceaux par mood.
+
+SELECT Mood , COUNT(Morceaux.Titre) AS Total 
+FROM Playlists
+INNER JOIN Morceaux 
+ON Playlists.id =Morceaux.Playlist_id 
+GROUP BY Mood;
+
